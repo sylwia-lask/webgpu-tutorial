@@ -3,6 +3,9 @@ import { resizeCanvasToDisplaySize } from "./gpu/canvas";
 import type { GpuContext, Level } from "./gpu/types";
 import { createLevel1Triangle } from "./levels/level1_triangle";
 import { createLevel2Gradient } from "./levels/level2_gradient";
+import { createLevel3Plasma } from "./levels/level3_plasma";
+import { createLevel4Fire } from "./levels/level4_fire";
+import { createLevel5Boids } from "./levels/level5_boids";
 
 const canvas = document.querySelector<HTMLCanvasElement>("#c")!;
 const hintEl = document.querySelector<HTMLParagraphElement>("#hint")!;
@@ -53,8 +56,9 @@ async function main() {
   const levels: Record<string, Level> = {
     "1": createLevel1Triangle(),
     "2": createLevel2Gradient(),
-    // "3": createLevel3Animate(),
-    // "4": createLevel4Fire(),
+    "3": createLevel3Plasma(),
+    "4": createLevel4Fire(),
+    "5": createLevel5Boids(),
   };
 
   let current: Level | null = null;
