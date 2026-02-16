@@ -14,11 +14,7 @@ export function createLevel1Triangle(): Level {
     init(ctx) {
       gpu = ctx;
 
-      const vertices = new Float32Array([
-         0.0,  0.6,  1.0, 0.2, 0.2,
-        -0.6, -0.6,  0.2, 1.0, 0.3,
-         0.6, -0.6,  0.2, 0.4, 1.0,
-      ]);
+      const vertices = new Float32Array([0.0, 0.6, -0.6, -0.6, 0.6, -0.6]);
 
       vertexBuffer = gpu.device.createBuffer({
         size: vertices.byteLength,
@@ -35,10 +31,9 @@ export function createLevel1Triangle(): Level {
           entryPoint: "vs_main",
           buffers: [
             {
-              arrayStride: 5 * 4,
+              arrayStride: 2 * 4,
               attributes: [
-                { shaderLocation: 0, offset: 0 * 4, format: "float32x2" },
-                { shaderLocation: 1, offset: 2 * 4, format: "float32x3" },
+                { shaderLocation: 0, offset: 0, format: "float32x2" },
               ],
             },
           ],
